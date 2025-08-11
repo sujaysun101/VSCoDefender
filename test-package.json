@@ -1,0 +1,31 @@
+{
+  "name": "security-whisperer-tests",
+  "version": "1.0.0",
+  "description": "Test suite for Security Whisperer extension",
+  "scripts": {
+    "test": "mocha 'src/test/**/*.test.ts' --require ts-node/register",
+    "test:unit": "mocha 'src/test/unit/**/*.test.ts' --require ts-node/register",
+    "test:integration": "mocha 'src/test/integration/**/*.test.ts' --require ts-node/register",
+    "test:watch": "mocha 'src/test/**/*.test.ts' --require ts-node/register --watch",
+    "test:coverage": "nyc mocha 'src/test/**/*.test.ts' --require ts-node/register",
+    "test:e2e": "node ./out/test/runE2ETests.js"
+  },
+  "devDependencies": {
+    "mocha": "^10.2.0",
+    "chai": "^4.3.10",
+    "sinon": "^17.0.1",
+    "@types/mocha": "^10.0.6",
+    "@types/chai": "^4.3.11",
+    "@types/sinon": "^17.0.2",
+    "ts-node": "^10.9.1",
+    "nyc": "^15.1.0",
+    "@vscode/test-electron": "^2.3.8"
+  },
+  "nyc": {
+    "extends": "@istanbuljs/nyc-config-typescript",
+    "include": ["src/**/*.ts"],
+    "exclude": ["src/test/**/*.ts"],
+    "reporter": ["text", "html"],
+    "all": true
+  }
+}

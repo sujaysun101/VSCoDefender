@@ -1,0 +1,230 @@
+{
+  "name": "security-whisperer",
+  "displayName": "🛡️ Security Whisperer",
+  "description": "Real-Time Extension Risk & Secret Exposure Guard - Monitor extensions, scan for secrets, and provide automated security fixes",
+  "version": "0.0.1",
+  "publisher": "security-whisperer",
+  "author": {
+    "name": "Security Whisperer Team",
+    "email": "support@security-whisperer.dev"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/your-repo/security-whisperer",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-repo/security-whisperer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-repo/security-whisperer/issues"
+  },
+  "keywords": [
+    "security",
+    "secrets",
+    "scanning",
+    "git-hooks",
+    "extension-security",
+    "devops",
+    "devsecops",
+    "api-keys",
+    "credentials",
+    "vulnerability"
+  ],
+  "engines": {
+    "vscode": "^1.102.0"
+  },
+  "categories": [
+    "Other",
+    "Linters",
+    "Snippets"
+  ],
+  "galleryBanner": {
+    "color": "#1e1e1e",
+    "theme": "dark"
+  },
+  "icon": "resources/icon.png",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "security-whisperer.scanWorkspace",
+        "title": "Scan Workspace for Secrets",
+        "category": "Security Whisperer"
+      },
+      {
+        "command": "security-whisperer.scanExtensions",
+        "title": "Scan Installed Extensions",
+        "category": "Security Whisperer"
+      },
+      {
+        "command": "security-whisperer.openDashboard",
+        "title": "Open Security Dashboard",
+        "category": "Security Whisperer"
+      },
+      {
+        "command": "security-whisperer.fixSecret",
+        "title": "Fix Detected Secret",
+        "category": "Security Whisperer"
+      },
+      {
+        "command": "security-whisperer.ignoreSecret",
+        "title": "Ignore Secret",
+        "category": "Security Whisperer"
+      },
+      {
+        "command": "security-whisperer.setupGitHooks",
+        "title": "Setup Git Hooks",
+        "category": "Security Whisperer"
+      },
+      {
+        "command": "security-whisperer.removeGitHooks",
+        "title": "Remove Git Hooks",
+        "category": "Security Whisperer"
+      },
+      {
+        "command": "security-whisperer.showLogs",
+        "title": "Show Logs",
+        "category": "Security Whisperer"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "security-whisperer.securityView",
+          "name": "Security Whisperer",
+          "when": "workspaceFolderCount != 0",
+          "icon": "$(shield)"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "security-whisperer",
+          "title": "Security Whisperer",
+          "icon": "$(shield)"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Security Whisperer",
+      "properties": {
+        "security-whisperer.enableRealTimeScanning": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable real-time secret detection while typing"
+        },
+        "security-whisperer.scanOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Scan files for secrets when saved"
+        },
+        "security-whisperer.extensionRiskThreshold": {
+          "type": "number",
+          "default": 3,
+          "minimum": 1,
+          "maximum": 10,
+          "description": "Risk threshold for extension warnings (1-10)"
+        },
+        "security-whisperer.autoFixSecrets": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically fix detected secrets (use with caution)"
+        },
+        "security-whisperer.customSecretPatterns": {
+          "type": "array",
+          "default": [],
+          "description": "Custom regex patterns for secret detection"
+        },
+        "security-whisperer.enableGitHooks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable git hooks for pre-commit/pre-push secret scanning"
+        },
+        "security-whisperer.blockCommitsWithSecrets": {
+          "type": "boolean",
+          "default": true,
+          "description": "Block commits that contain detected secrets"
+        },
+        "security-whisperer.notificationLevel": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ],
+          "default": "medium",
+          "description": "Minimum severity level for notifications"
+        }
+      }
+    },
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "security-whisperer.scanWorkspace"
+        },
+        {
+          "command": "security-whisperer.scanExtensions"
+        },
+        {
+          "command": "security-whisperer.openDashboard"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "security-whisperer.fixSecret",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "security-whisperer.ignoreSecret",
+          "when": "editorHasSelection"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/babel__parser": "^7.0.0",
+    "@types/babel__traverse": "^7.20.7",
+    "@types/chai": "^5.2.2",
+    "@types/glob": "^8.1.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "20.x",
+    "@types/sinon": "^17.0.4",
+    "@types/vscode": "^1.102.0",
+    "@typescript-eslint/eslint-plugin": "^8.31.1",
+    "@typescript-eslint/parser": "^8.31.1",
+    "@vscode/test-cli": "^0.0.11",
+    "@vscode/test-electron": "^2.5.2",
+    "chai": "^5.2.1",
+    "eslint": "^9.25.1",
+    "mocha": "^11.7.1",
+    "nyc": "^17.1.0",
+    "sinon": "^21.0.0",
+    "ts-loader": "^9.5.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.8.3",
+    "webpack": "^5.99.7",
+    "webpack-cli": "^6.0.1"
+  },
+  "dependencies": {
+    "@babel/parser": "^7.28.0",
+    "@babel/traverse": "^7.28.0",
+    "@babel/types": "^7.28.2",
+    "glob": "^10.4.5",
+    "supports-color": "^10.0.0"
+  }
+}
