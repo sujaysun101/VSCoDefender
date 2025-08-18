@@ -56,6 +56,40 @@ export class SecretDetector {
                 entropyThreshold: 4.0
             },
 
+            // Vendor-specific API Keys
+            {
+                name: 'Stripe Live Secret Key',
+                regex: /sk_live_[A-Za-z0-9]{16,}/gi,
+                type: SecretType.API_KEY,
+                severity: Severity.HIGH,
+                description: 'Stripe live secret key detected',
+                keywords: ['stripe']
+            },
+            {
+                name: 'Stripe Test Secret Key',
+                regex: /sk_test_[A-Za-z0-9]{16,}/gi,
+                type: SecretType.API_KEY,
+                severity: Severity.MEDIUM,
+                description: 'Stripe test secret key detected',
+                keywords: ['stripe']
+            },
+            {
+                name: 'Twilio Account SID',
+                regex: /AC[a-f0-9]{32}/gi,
+                type: SecretType.API_KEY,
+                severity: Severity.HIGH,
+                description: 'Twilio Account SID detected',
+                keywords: ['twilio']
+            },
+            {
+                name: 'SendGrid API Key',
+                regex: /SG\.[A-Za-z0-9_\-]{16,}\.[A-Za-z0-9_\-]{16,}/gi,
+                type: SecretType.API_KEY,
+                severity: Severity.HIGH,
+                description: 'SendGrid API key detected',
+                keywords: ['sendgrid']
+            },
+
             // JWT Tokens
             {
                 name: 'JWT Token',
