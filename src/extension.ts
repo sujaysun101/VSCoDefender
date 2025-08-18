@@ -14,7 +14,8 @@ export function activate(context: vscode.ExtensionContext) {
 
     // Initialize core components
     const secretDetector = new SecretDetector();
-    const extensionScanner = new ExtensionScanner();
+    // Pass secretDetector so extension code can also be scanned for embedded secrets
+    const extensionScanner = new ExtensionScanner(secretDetector);
     const workspaceScanner = new WorkspaceScanner(secretDetector);
     const autoFixer = new AutoFixer();
     const reportManager = new SecurityReportManager(context);

@@ -14,8 +14,9 @@ import {
 export class ExtensionScanner {
     private suspiciousPatterns: Array<{ pattern: RegExp; type: RiskFactorType; severity: Severity; description: string }> = [];
 
-    constructor() {
+    constructor(secretDetector?: SecretDetector) {
         this.initializeSuspiciousPatterns();
+        this.secretDetector = secretDetector;
     }
 
     private initializeSuspiciousPatterns() {
@@ -192,15 +193,27 @@ export class ExtensionScanner {
         riskFactors: RiskFactor[],
         networkActivity: NetworkActivity[],
         fileSystemAccess: FileSystemAccess[],
-        suspiciousPatterns: SuspiciousPattern[]
+        suspiciousPatterns: SuspiciousPattern[],
+        secretFindings?: Array<{ file: string; count: number; sample: string; severity: Severity }>
     ) {
         try {
             const files = await this.getJavaScriptFiles(extensionPath);
             
-            for (const file of files.slice(0, 10)) { // Limit to first 10 files to avoid timeout
+            for (const file of files.slice(0, 15)) { // Slightly higher limit to include more files
                 try {
                     const content = fs.readFileSync(file, 'utf8');
                     await this.analyzeFileContent(content, file, riskFactors, networkActivity, fileSystemAccess, suspiciousPatterns);
+                    if (this.secretDetector && secretFindings) {
+                        const findings = await this.secretDetector.scanText(content, file);
+                        if (findings.length > 0) {
+                            secretFindings.push({
+                                file,
+                                count: findings.length,
+                                sample: findings[0].value.substring(0, 50),
+                                severity: findings.some(f => f.severity === Severity.CRITICAL) ? Severity.CRITICAL : Severity.HIGH
+                            });
+                        }
+                    }
                 } catch (error) {
                     // Skip files that can't be read
                     continue;

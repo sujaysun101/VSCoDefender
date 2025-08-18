@@ -28,18 +28,18 @@ Recent research shows that **8.5% of VS Code extensions** expose credentials or 
 - **False positive prevention** with context awareness
 
 ### 🧩 Extension Security Analysis
-- **Risk assessment** of all installed VS Code extensions
-- **Suspicious pattern detection**: network calls, file access, process execution
-- **Permission analysis** and overprivilege detection
-- **Cross-extension data leakage** alerts
-- **Dependency vulnerability** scanning
+- **Risk assessment** of installed VS Code extensions (manifest + sampled code files)
+- **Suspicious pattern detection**: network calls, file access, process execution, dynamic eval, base64 usage
+- **Permission & manifest analysis** (activation events, sensitive config props)
+- **Embedded secret detection inside extension code (reuses core detector)**
+<!-- Planned (not yet implemented): cross-extension data leakage alerts, dependency vulnerability scanning -->
 
 ### 🛠️ Automated Remediation
 - **One-click secret fixes** with environment variable replacement
-- **Language-specific templates** (JavaScript, Python, Java, C#, Go)
-- **Step-by-step guidance** for manual remediation
-- **Secret rotation recommendations**
-- **Best practices education**
+- **Language-specific templates** (JavaScript/TypeScript, Python, Java, C#, Go, Go)
+- **Step-by-step guidance** for manual remediation & rotation
+- **Secret rotation recommendations** for high/critical findings
+- **Best practices education** (in fix steps & recommendations)
 
 ### 🔗 Git Integration
 - **Pre-commit hooks** to block commits with secrets
@@ -76,7 +76,7 @@ Recent research shows that **8.5% of VS Code extensions** expose credentials or 
 |------|---------|---------|------------|
 | **AWS Keys** | `AKIA[0-9A-Z]{16}` | `AKIAIOSFODNN7EXAMPLE` | 🔴 Critical |
 | **GitHub Tokens** | `ghp_[A-Za-z0-9]{36}` | `ghp_1234567890abcdef...` | 🔴 Critical |
-| **OpenAI Keys** | `sk-[A-Za-z0-9]{48}` | `sk-proj-1234567890...` | 🟡 High |
+| **OpenAI Keys** | `sk-(?:live|test|proj)?-[A-Za-z0-9]{20,}` | `sk-proj-1234567890...` | 🟡 High |
 | **JWT Tokens** | `eyJ[A-Za-z0-9_-]*\.eyJ...` | `eyJhbGciOiJIUzI1NiI...` | 🟡 High |
 | **Database URLs** | `(mongodb\|mysql\|postgresql)://` | `mongodb://user:pass@...` | 🟡 High |
 | **Private Keys** | `-----BEGIN.*PRIVATE KEY-----` | RSA/DSA/EC private keys | 🔴 Critical |
