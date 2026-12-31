@@ -53,7 +53,7 @@ suite('Security Whisperer Integration Tests', () => {
 
         const findings = await detector.scanText(testCode, 'test.js');
         assert.strictEqual(findings.length, 1);
-        assert.strictEqual(findings[0].type, 'API_KEY');
+        assert.strictEqual(findings[0].type, SecretType.API_KEY);
 
         // Test report generation
         await reportManager.updateSecretFindings(findings);

@@ -207,14 +207,14 @@ export class SecurityReportManager {
 
     private loadIgnoredSecrets(): void {
         const stored = this.context.globalState.get<IgnoredSecret[]>('security-whisperer.ignoredSecrets', []);
-        this.ignoredSecrets = stored;
-        
+        this.ignoredSecrets = Array.isArray(stored) ? stored : [];
+
         // Also load existing findings
         const storedSecrets = this.context.globalState.get<SecretFinding[]>('security-whisperer.secrets', []);
         const storedExtensions = this.context.globalState.get<ExtensionFinding[]>('security-whisperer.extensions', []);
-        
-        this.currentSecrets = storedSecrets;
-        this.currentExtensions = storedExtensions;
+
+        this.currentSecrets = Array.isArray(storedSecrets) ? storedSecrets : [];
+        this.currentExtensions = Array.isArray(storedExtensions) ? storedExtensions : [];
     }
 
     private updateDiagnostics(): void {

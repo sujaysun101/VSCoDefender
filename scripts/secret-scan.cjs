@@ -39,10 +39,16 @@ function scanFile(file) {
 
 walk(process.cwd());
 
+function redactSample(sample) {
+  const s = String(sample || '');
+  if (s.length <= 6) return '***';
+  return `${s.slice(0, 4)}****(${s.length} chars)`;
+}
+
 if (findings.length) {
   console.error('Secret scan FAILED:');
   for (const f of findings) {
-    console.error(` - ${f.pattern} in ${f.file} (e.g. ${f.samples[0]})`);
+    console.error(` - ${f.pattern} in ${f.file} (match: ${redactSample(f.samples[0])})`);
   }
   process.exit(1);
 } else {
