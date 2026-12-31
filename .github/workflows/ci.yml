@@ -23,7 +23,7 @@ jobs:
       - name: Compile
         run: npm run compile
       - name: Run tests
-        run: npm test --silent || npm test
+        run: xvfb-run -a npm test --silent || xvfb-run -a npm test
       - name: Secret scan (raw regex fallback)
         run: node scripts/secret-scan.cjs
       - name: Build for CLI pattern reuse
