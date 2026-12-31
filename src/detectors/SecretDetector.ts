@@ -42,7 +42,9 @@ export class SecretDetector {
             const matches = text.matchAll(pattern.regex);
             
             for (const match of matches) {
-                if (!match[0] || !match.index) continue;
+                if (!match[0] || match.index === undefined) {
+                    continue;
+                }
 
                 const position = this.getLineAndColumn(text, match.index);
                 const range = new vscode.Range(
