@@ -26,5 +26,7 @@ jobs:
         run: npm test --silent || npm test
       - name: Secret scan (raw regex fallback)
         run: node scripts/secret-scan.cjs
+      - name: Build for CLI pattern reuse
+        run: npm run compile
       - name: Secret scan (shared pattern set)
         run: node scripts/detect-cli.cjs

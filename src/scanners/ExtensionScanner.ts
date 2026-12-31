@@ -1,18 +1,20 @@
 import * as vscode from 'vscode';
 import * as fs from 'fs';
 import * as path from 'path';
-import { 
-    ExtensionFinding, 
-    RiskFactor, 
-    RiskFactorType, 
-    Severity, 
-    NetworkActivity, 
-    FileSystemAccess, 
-    SuspiciousPattern 
+import {
+    ExtensionFinding,
+    RiskFactor,
+    RiskFactorType,
+    Severity,
+    NetworkActivity,
+    FileSystemAccess,
+    SuspiciousPattern
 } from '../types/SecurityTypes';
+import { SecretDetector } from '../detectors/SecretDetector';
 
 export class ExtensionScanner {
     private suspiciousPatterns: Array<{ pattern: RegExp; type: RiskFactorType; severity: Severity; description: string }> = [];
+    private secretDetector?: SecretDetector;
 
     constructor(secretDetector?: SecretDetector) {
         this.initializeSuspiciousPatterns();
@@ -206,10 +208,14 @@ export class ExtensionScanner {
                     if (this.secretDetector && secretFindings) {
                         const findings = await this.secretDetector.scanText(content, file);
                         if (findings.length > 0) {
+                            const rawSecret = findings[0].value;
+                            const redactedSample = rawSecret.length <= 6
+                                ? '***'
+                                : `${rawSecret.slice(0, 4)}****(${rawSecret.length} chars)`;
                             secretFindings.push({
                                 file,
                                 count: findings.length,
-                                sample: findings[0].value.substring(0, 50),
+                                sample: redactedSample,
                                 severity: findings.some(f => f.severity === Severity.CRITICAL) ? Severity.CRITICAL : Severity.HIGH
                             });
                         }
